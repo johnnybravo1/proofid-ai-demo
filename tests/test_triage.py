@@ -11,3 +11,8 @@ def test_missing_receipt_is_returned():
 
 def test_large_claim_needs_human_review():
     assert triage(Claim("C-102", "jo", 900.00, "travel", True)) == "human-review"
+
+
+def test_large_software_claim_needs_human_review():
+    # Regression test for #1
+    assert triage(Claim("C-200", "alex", 4800.00, "software", True)) == "human-review"

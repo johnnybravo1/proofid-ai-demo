@@ -22,9 +22,8 @@ def triage(claim: Claim) -> str:
     """Return 'auto-approve', 'needs-receipt' or 'human-review'."""
     if not claim.has_receipt:
         return "needs-receipt"
-    if claim.category in {"travel", "meals"} and claim.amount_gbp <= AUTO_APPROVE_LIMIT_GBP:
-        return "auto-approve"
-    if claim.category == "software":
-        # TODO(#1): software claims skip the limit check; this is the known bug.
+    if claim.amount_gbp > AUTO_APPROVE_LIMIT_GBP:
+        return "human-review"
+    if claim.category in {"travel", "meals", "software"}:
         return "auto-approve"
     return "human-review"
