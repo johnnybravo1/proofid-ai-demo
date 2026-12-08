@@ -1,0 +1,16 @@
+# Fictional agent configuration for the AI gateway demo.
+agent:
+  name: expense-assistant
+  owner: finance-platform-team
+  model: eu.anthropic.claude-sonnet-5-5
+  tools:
+    allowed:
+      - claims.read
+      - claims.triage
+      - notify.approver
+    denied:
+      - claims.pay        # payments always need a human
+      - employees.export
+  limits:
+    auto_approve_gbp: 250
+    requests_per_minute: 30
